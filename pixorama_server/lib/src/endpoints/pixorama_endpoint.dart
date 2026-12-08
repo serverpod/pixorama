@@ -1,5 +1,3 @@
-// lib/src/endpoints/pixorama_endpoint.dart
-
 import 'dart:typed_data';
 
 import 'package:pixorama_server/src/generated/protocol.dart';
@@ -43,7 +41,7 @@ class PixoramaEndpoint extends Endpoint {
 
     // Notify all connected clients that we set a pixel, by posting a message
     // to the _channelPixelAdded channel.
-    session.messages.postMessage(
+    await session.messages.postMessage(
       _channelPixelAdded,
       ImageUpdate(
         pixelIndex: pixelIndex,
@@ -58,8 +56,9 @@ class PixoramaEndpoint extends Endpoint {
   Stream imageUpdates(Session session) async* {
     // Request a stream of updates from the pixel-added channel in
     // MessageCentral.
-    var updateStream =
-        session.messages.createStream<ImageUpdate>(_channelPixelAdded);
+    var updateStream = session.messages.createStream<ImageUpdate>(
+      _channelPixelAdded,
+    );
 
     // Yield a first full image to the client.
     yield ImageData(

@@ -1,14 +1,11 @@
-import 'package:pixorama_client/pixorama_client.dart';
 import 'package:flutter/material.dart';
-import 'package:serverpod_flutter/serverpod_flutter.dart';
 
+import 'client.dart';
 import 'src/pixorama.dart';
 
-var client = Client('http://$localhost:8080/')
-  ..connectivityMonitor = FlutterConnectivityMonitor();
-
-void main() {
-  // Start the app.
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initializeClient();
   runApp(const PixoramaApp());
 }
 
@@ -22,8 +19,8 @@ class PixoramaApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
-      home: const Scaffold(
-        body: Pixorama(),
+      home: Scaffold(
+        body: const Pixorama(),
       ),
     );
   }

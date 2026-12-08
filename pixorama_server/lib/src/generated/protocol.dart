@@ -7,26 +7,52 @@
 // ignore_for_file: public_member_api_docs
 // ignore_for_file: type_literal_in_constant_pattern
 // ignore_for_file: use_super_parameters
+// ignore_for_file: invalid_use_of_internal_member
+// ignore_for_file: dead_code, unnecessary_type_check
 
-library protocol; // ignore_for_file: no_leading_underscores_for_library_prefixes
-
-import 'package:serverpod/serverpod.dart' as _i1;
-import 'package:serverpod/protocol.dart' as _i2;
-import 'image_data.dart' as _i3;
-import 'image_update.dart' as _i4;
+// ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:serverpod/protocol.dart' as _isp;
+import 'package:serverpod/serverpod.dart' as _is;
+import 'image_data.dart' as _ihvv0247;
+import 'image_update.dart' as _i2tnu696;
 export 'image_data.dart';
 export 'image_update.dart';
 
-class Protocol extends _i1.SerializationManagerServer {
+class Protocol extends _is.DatabaseSerializationManager
+    implements _is.DatabaseProtocolDeserializationProvider {
   Protocol._();
 
   factory Protocol() => _instance;
 
   static final Protocol _instance = Protocol._();
 
-  static final List<_i2.TableDefinition> targetTableDefinitions = [
-    ..._i2.Protocol.targetTableDefinitions
+  @override
+  _is.ProtocolDeserialization get deserializationMetadata =>
+      _is.ProtocolDeserialization.cached(
+        this,
+        types: const [
+          _is.getType<_ihvv0247.ImageData>,
+          _is.getType<_i2tnu696.ImageUpdate>,
+          _is.getType<_ihvv0247.ImageData?>,
+          _is.getType<_i2tnu696.ImageUpdate?>,
+          _is.getType<dynamic>,
+        ],
+        modules: const [_isp.Protocol.new],
+        classNames: const [
+          'ImageData',
+          'ImageUpdate',
+        ],
+      );
+
+  static List<_isp.TableDefinition> get targetTableDefinitions => [
+    ..._ownTableDefinitions,
+    ..._isp.Protocol.targetTableDefinitions,
   ];
+
+  static List<_isp.TableDefinition> get _ownTableDefinitions => [];
+
+  static String? getClassNameFromObjectJson(dynamic data) =>
+      _is.ProtocolDeserialization.readClassName(data);
 
   @override
   T deserialize<T>(
@@ -34,60 +60,104 @@ class Protocol extends _i1.SerializationManagerServer {
     Type? t,
   ]) {
     t ??= T;
-    if (t == _i3.ImageData) {
-      return _i3.ImageData.fromJson(data) as T;
+    final rawDataClassName = _is.ProtocolDeserialization.readClassName(data);
+    final dataClassName = rawDataClassName;
+    if (dataClassName != null && dataClassName != getClassNameForType(t)) {
+      try {
+        return deserializeByClassName({
+          'className': dataClassName,
+          'data': data,
+        });
+      } on _is.DeserializationClassNameNotFoundException catch (_) {
+        // If the className is not recognized (e.g., older client receiving
+        // data with a new subtype), fall back to deserializing without the
+        // className, using the expected type T.
+      }
     }
-    if (t == _i4.ImageUpdate) {
-      return _i4.ImageUpdate.fromJson(data) as T;
+
+    if (t == _ihvv0247.ImageData) {
+      return _ihvv0247.ImageData.fromJson(data) as T;
     }
-    if (t == _i1.getType<_i3.ImageData?>()) {
-      return (data != null ? _i3.ImageData.fromJson(data) : null) as T;
+    if (t == _i2tnu696.ImageUpdate) {
+      return _i2tnu696.ImageUpdate.fromJson(data) as T;
     }
-    if (t == _i1.getType<_i4.ImageUpdate?>()) {
-      return (data != null ? _i4.ImageUpdate.fromJson(data) : null) as T;
+    if (t == _is.getType<_ihvv0247.ImageData?>()) {
+      return (data != null ? _ihvv0247.ImageData.fromJson(data) : null) as T;
     }
-    try {
-      return _i2.Protocol().deserialize<T>(data, t);
-    } on _i1.DeserializationTypeNotFoundException catch (_) {}
+    if (t == _is.getType<_i2tnu696.ImageUpdate?>()) {
+      return (data != null ? _i2tnu696.ImageUpdate.fromJson(data) : null) as T;
+    }
+    if (t == dynamic) {
+      return deserializeDynamicFieldValue(data) as T;
+    }
+    final modules = deserializationMetadata.modulesForDeserialization(
+      t,
+      className: rawDataClassName,
+    );
+    for (final module in modules) {
+      try {
+        return module.deserialize<T>(data, t);
+      } on _is.DeserializationTypeNotFoundException catch (_) {}
+    }
+
     return super.deserialize<T>(data, t);
+  }
+
+  static String? getClassNameForType(Type type) {
+    return switch (type) {
+      _ihvv0247.ImageData => 'ImageData',
+      _i2tnu696.ImageUpdate => 'ImageUpdate',
+      _ => null,
+    };
   }
 
   @override
   String? getClassNameForObject(Object? data) {
     String? className = super.getClassNameForObject(data);
     if (className != null) return className;
-    if (data is _i3.ImageData) {
-      return 'ImageData';
+
+    if (data is Map<String, dynamic> && data['__className__'] is String) {
+      return (data['__className__'] as String).replaceFirst('pixorama.', '');
     }
-    if (data is _i4.ImageUpdate) {
-      return 'ImageUpdate';
+
+    switch (data) {
+      case _ihvv0247.ImageData():
+        return 'ImageData';
+      case _i2tnu696.ImageUpdate():
+        return 'ImageUpdate';
     }
-    className = _i2.Protocol().getClassNameForObject(data);
+    className = _isp.Protocol().getClassNameForObject(data);
     if (className != null) {
-      return 'serverpod.$className';
+      return className.contains('.') ? className : 'serverpod.$className';
     }
     return null;
   }
 
   @override
   dynamic deserializeByClassName(Map<String, dynamic> data) {
-    if (data['className'] == 'ImageData') {
-      return deserialize<_i3.ImageData>(data['data']);
+    var dataClassName = data['className'];
+    if (dataClassName is! String) {
+      return super.deserializeByClassName(data);
     }
-    if (data['className'] == 'ImageUpdate') {
-      return deserialize<_i4.ImageUpdate>(data['data']);
+    if (dataClassName == 'ImageData') {
+      return deserialize<_ihvv0247.ImageData>(data['data']);
     }
-    if (data['className'].startsWith('serverpod.')) {
-      data['className'] = data['className'].substring(10);
-      return _i2.Protocol().deserializeByClassName(data);
+    if (dataClassName == 'ImageUpdate') {
+      return deserialize<_i2tnu696.ImageUpdate>(data['data']);
+    }
+    if (dataClassName.startsWith('serverpod.')) {
+      return _isp.Protocol().deserializeByClassName({
+        ...data,
+        'className': dataClassName.substring(10),
+      });
     }
     return super.deserializeByClassName(data);
   }
 
   @override
-  _i1.Table? getTableForType(Type t) {
+  _is.Table? getTableForType(Type t) {
     {
-      var table = _i2.Protocol().getTableForType(t);
+      var table = _isp.Protocol().getTableForType(t);
       if (table != null) {
         return table;
       }
@@ -96,9 +166,27 @@ class Protocol extends _i1.SerializationManagerServer {
   }
 
   @override
-  List<_i2.TableDefinition> getTargetTableDefinitions() =>
+  List<_isp.TableDefinition> getTargetTableDefinitions() =>
       targetTableDefinitions;
 
   @override
+  List<_isp.TableDefinition> getOwnTableDefinitions() => _ownTableDefinitions;
+
+  @override
   String getModuleName() => 'pixorama';
+
+  /// Maps any `Record`s known to this [Protocol] to their JSON representation
+  ///
+  /// Throws in case the record type is not known.
+  ///
+  /// This method will return `null` (only) for `null` inputs.
+  Map<String, dynamic>? mapRecordToJson(Record? record) {
+    if (record == null) {
+      return null;
+    }
+    try {
+      return _isp.Protocol().mapRecordToJson(record);
+    } catch (_) {}
+    throw Exception('Unsupported record type ${record.runtimeType}');
+  }
 }
