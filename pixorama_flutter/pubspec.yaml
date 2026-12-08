@@ -1,4 +1,4 @@
-name: pixorama_flutter
+name: pixorama
 description: A new Flutter project with Serverpod.
 
 # The following line prevents the package from being accidentally published to
@@ -18,26 +18,32 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.3.0 <4.0.0'
-  flutter: '>=3.19.0'
+  sdk: '^3.12.2'
+  flutter: '^3.44.4'
+
+resolution: workspace
 
 dependencies:
-  flutter:
-    sdk: flutter
-  serverpod_flutter: 2.1.3
-  pixorama_client:
-    path: ../pixorama_client
-
-
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.5
+  flutter:
+    sdk: flutter
+  google_fonts: ^8.1.0
   pixels: ^1.0.1
+  pixorama_client:
+    path: ../pixorama_client
+  serverpod_flutter: 4.2.0
 
 dev_dependencies:
-  flutter_lints: '>=3.0.0 <5.0.0'
+  # Used for agents to drive the app through the Dart MCP
+  flutter_driver:
+    sdk: flutter
+  flutter_lints: '>=3.0.0 <7.0.0'
   flutter_test:
     sdk: flutter
+
+dependency_overrides:
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -60,6 +66,8 @@ flutter:
 
   # For details regarding adding assets from package dependencies, see
   # https://flutter.dev/assets-and-images/#from-packages
+  assets:
+    - assets/config.json
 
   # To add custom fonts to your application, add a fonts section here,
   # in this "flutter" section. Each entry in this list should have a
