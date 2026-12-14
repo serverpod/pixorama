@@ -1,6 +1,6 @@
 {
-    "name": "pixorama_flutter",
-    "short_name": "pixorama_flutter",
+    "name": "pixorama",
+    "short_name": "pixorama",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

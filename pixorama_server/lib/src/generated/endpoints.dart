@@ -7,61 +7,68 @@
 // ignore_for_file: public_member_api_docs
 // ignore_for_file: type_literal_in_constant_pattern
 // ignore_for_file: use_super_parameters
+// ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:serverpod/serverpod.dart' as _i1;
-import '../endpoints/pixorama_endpoint.dart' as _i2;
+import 'package:serverpod/serverpod.dart' as _is;
+import '../endpoints/pixorama_endpoint.dart' as _i2xpusw1;
 
-class Endpoints extends _i1.EndpointDispatch {
+class Endpoints extends _is.EndpointDispatch {
   @override
-  void initializeEndpoints(_i1.Server server) {
-    var endpoints = <String, _i1.Endpoint>{
-      'pixorama': _i2.PixoramaEndpoint()
+  void initializeEndpoints(_is.Server server) {
+    initializeOwnEndpoints(server);
+  }
+
+  @override
+  void initializeOwnEndpoints(_is.Server server) {
+    var endpoints = <String, _is.Endpoint>{
+      'pixorama': _i2xpusw1.PixoramaEndpoint()
         ..initialize(
           server,
           'pixorama',
           null,
-        )
+        ),
     };
-    connectors['pixorama'] = _i1.EndpointConnector(
+    connectors['pixorama'] = _is.EndpointConnector(
       name: 'pixorama',
       endpoint: endpoints['pixorama']!,
       methodConnectors: {
-        'setPixel': _i1.MethodConnector(
+        'setPixel': _is.MethodConnector(
           name: 'setPixel',
           params: {
-            'colorIndex': _i1.ParameterDescription(
+            'colorIndex': _is.ParameterDescription(
               name: 'colorIndex',
-              type: _i1.getType<int>(),
+              type: _is.getType<int>(),
               nullable: false,
             ),
-            'pixelIndex': _i1.ParameterDescription(
+            'pixelIndex': _is.ParameterDescription(
               name: 'pixelIndex',
-              type: _i1.getType<int>(),
+              type: _is.getType<int>(),
               nullable: false,
             ),
           },
-          call: (
-            _i1.Session session,
-            Map<String, dynamic> params,
-          ) async =>
-              (endpoints['pixorama'] as _i2.PixoramaEndpoint).setPixel(
-            session,
-            colorIndex: params['colorIndex'],
-            pixelIndex: params['pixelIndex'],
-          ),
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['pixorama'] as _i2xpusw1.PixoramaEndpoint)
+                  .setPixel(
+                    session,
+                    colorIndex: params['colorIndex'],
+                    pixelIndex: params['pixelIndex'],
+                  ),
         ),
-        'imageUpdates': _i1.MethodStreamConnector(
+        'imageUpdates': _is.MethodStreamConnector(
           name: 'imageUpdates',
           params: {},
           streamParams: {},
-          returnType: _i1.MethodStreamReturnType.streamType,
-          call: (
-            _i1.Session session,
-            Map<String, dynamic> params,
-            Map<String, Stream> streamParams,
-          ) =>
-              (endpoints['pixorama'] as _i2.PixoramaEndpoint)
+          returnType: _is.MethodStreamReturnType.streamType,
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+                Map<String, Stream> streamParams,
+              ) => (endpoints['pixorama'] as _i2xpusw1.PixoramaEndpoint)
                   .imageUpdates(session),
         ),
       },

@@ -9,7 +9,7 @@ For the full tutorial visit
 ![Pixorama screenshot](https://docs.serverpod.dev/assets/images/pixorama-183dc43ee2a7c5cec50ac9da4ee25e1d.png)
 
 ## Server code
-On the server side there are three main files that makes Pixorama tick. Two
+On the server side there are three main files that make Pixorama tick. Two
 serializable models, found in the [models](pixorama_server/lib/src/models)
 directory and the
 [PixoramaEndpoint](pixorama_server/lib/src/endpoints/pixorama_endpoint.dart)
@@ -18,20 +18,21 @@ works.
 
 ## Client code
 The main Pixorama client/Flutter code can be found in
-[Pixorama widget](pixorama_flutter/lib/src/pixorama/pixorama.dart).
+[Pixorama widget](pixorama_flutter/lib/src/pixorama.dart).
 
-## Running the server
-To run the server locally:
-
-```bash
-cd pixorama_server
-dart bin/main.dart
-```
-
-## Running the app
-To start the app:
+## Running Pixorama
+Install the Serverpod CLI if you haven't already:
 
 ```bash
-cd pixorama_flutter
-flutter run
+dart install serverpod_cli
 ```
+
+Then start the server and the app from the project root:
+
+```bash
+serverpod start
+```
+
+`serverpod start` runs the server, opens the Flutter app, and hot reloads both
+as you save changes. Run `flutter run` in `pixorama_flutter` to start a second
+instance of the app and watch the pixels sync between them.

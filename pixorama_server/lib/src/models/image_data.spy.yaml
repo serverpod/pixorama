@@ -3,4 +3,3 @@ fields:
   pixels: ByteData
   width: int
   height: int
-

@@ -1,4 +1,4 @@
-# pixorama_flutter
+# pixorama
 
 A new Flutter project with Serverpod.
 

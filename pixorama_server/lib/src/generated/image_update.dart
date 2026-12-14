@@ -7,12 +7,13 @@
 // ignore_for_file: public_member_api_docs
 // ignore_for_file: type_literal_in_constant_pattern
 // ignore_for_file: use_super_parameters
+// ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:serverpod/serverpod.dart' as _i1;
+import 'package:serverpod/serverpod.dart' as _is;
 
 abstract class ImageUpdate
-    implements _i1.SerializableModel, _i1.ProtocolSerialization {
+    implements _is.SerializableModel, _is.ProtocolSerialization {
   ImageUpdate._({
     required this.pixelIndex,
     required this.colorIndex,
@@ -34,6 +35,9 @@ abstract class ImageUpdate
 
   int colorIndex;
 
+  /// Returns a shallow copy of this [ImageUpdate]
+  /// with some or all fields replaced by the given arguments.
+  @_is.useResult
   ImageUpdate copyWith({
     int? pixelIndex,
     int? colorIndex,
@@ -41,6 +45,7 @@ abstract class ImageUpdate
   @override
   Map<String, dynamic> toJson() {
     return {
+      '__className__': 'ImageUpdate',
       'pixelIndex': pixelIndex,
       'colorIndex': colorIndex,
     };
@@ -49,6 +54,7 @@ abstract class ImageUpdate
   @override
   Map<String, dynamic> toJsonForProtocol() {
     return {
+      '__className__': 'ImageUpdate',
       'pixelIndex': pixelIndex,
       'colorIndex': colorIndex,
     };
@@ -56,7 +62,7 @@ abstract class ImageUpdate
 
   @override
   String toString() {
-    return _i1.SerializationManager.encode(this);
+    return _is.SerializationManager.encode(this);
   }
 }
 
@@ -65,10 +71,13 @@ class _ImageUpdateImpl extends ImageUpdate {
     required int pixelIndex,
     required int colorIndex,
   }) : super._(
-          pixelIndex: pixelIndex,
-          colorIndex: colorIndex,
-        );
+         pixelIndex: pixelIndex,
+         colorIndex: colorIndex,
+       );
 
+  /// Returns a shallow copy of this [ImageUpdate]
+  /// with some or all fields replaced by the given arguments.
+  @_is.useResult
   @override
   ImageUpdate copyWith({
     int? pixelIndex,
